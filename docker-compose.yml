@@ -1,0 +1,17 @@
+services:
+  hadoop:
+    build: .
+    container_name: hadoop
+    hostname: hadoop
+    ports:
+      - "9000:9000"   # HDFS filesystem
+      - "9870:9870"   # NameNode web UI
+      - "9864:9864"   # DataNode web UI
+      - "8088:8088"   # YARN ResourceManager web UI
+      - "8042:8042"   # NodeManager web UI
+    volumes:
+      - hadoop-data:/data
+    restart: unless-stopped
+
+volumes:
+  hadoop-data:
