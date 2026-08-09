@@ -40,7 +40,7 @@ docker --version
 ## Step 2 — Clone this repo
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/hadoop-docker.git
+git clone https://github.com/karthikram-senthilvel/hadoop-docker.git
 cd hadoop-docker
 ```
 
