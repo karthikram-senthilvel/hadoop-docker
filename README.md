@@ -5,7 +5,7 @@ Docker container. Builds natively on **Apple Silicon (ARM64)** and **Windows/Int
 all compatibility fixes are already baked into the Dockerfile (guava, commons-collections,
 commons-lang3, Java 8 runtime for Hive).
 
-Perfect for coursework: `docker compose up -d` and you have a working Hadoop cluster.
+`docker compose up -d` and you have a working Hadoop cluster.
 
 ---
 
@@ -13,7 +13,7 @@ Perfect for coursework: `docker compose up -d` and you have a working Hadoop clu
 
 - Docker Desktop (free)
 - This repo cloned to your machine
-- `SalesJan2009.csv` (from the course page)
+- `SalesJan2009.csv`
 - ~4 GB free disk, ~15 min for the first build
 
 ## Step 1 — Install Docker Desktop
