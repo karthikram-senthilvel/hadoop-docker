@@ -28,4 +28,14 @@
         <name>hive.cli.print.header</name>
         <value>true</value>
     </property>
+    <!-- Let HiveServer2 be reachable from other containers (Zeppelin) -->
+    <property>
+        <name>hive.server2.thrift.bind.host</name>
+        <value>0.0.0.0</value>
+    </property>
+    <!-- Single-user dev setup: don't impersonate the connecting user -->
+    <property>
+        <name>hive.server2.enable.doAs</name>
+        <value>false</value>
+    </property>
 </configuration>

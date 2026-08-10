@@ -9,8 +9,20 @@ services:
       - "127.0.0.1:9864:9864"   # DataNode web UI
       - "127.0.0.1:8088:8088"   # YARN ResourceManager web UI
       - "127.0.0.1:8042:8042"   # NodeManager web UI
+      - "127.0.0.1:10000:10000" # HiveServer2 JDBC
     volumes:
       - hadoop-data:/data
+    restart: unless-stopped
+
+  zeppelin:
+    build: ./zeppelin
+    container_name: zeppelin
+    ports:
+      - "127.0.0.1:8080:8080"   # Zeppelin notebook UI
+    environment:
+      - ZEPPELIN_INTERPRETER_GROUP_DEFAULT=jdbc
+    depends_on:
+      - hadoop
     restart: unless-stopped
 
 volumes:

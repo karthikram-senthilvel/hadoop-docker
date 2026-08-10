@@ -146,6 +146,19 @@ docker compose down      # stop when done
 docker compose down -v   # ⚠️ stop + DELETE all data (fresh start)
 ```
 
+## Web-based query UI: Zeppelin
+
+A browser notebook (http://localhost:8080) is included and pre-wired to Hive.
+It **defaults to the `jdbc` (Hive) interpreter**, so you can type SQL directly
+in a note without any `%`-prefix.
+
+1. Click **Create new note**, give it a name
+2. Paste SQL (e.g. `SELECT * FROM sales LIMIT 10;`)
+3. Click **Run** — results appear as a table (with optional bar-chart view)
+
+> Zeppelin uses HiveServer2, so with it running the standalone `hive` CLI is
+> unavailable — use Zeppelin, or `beeline -u jdbc:hive2://localhost:10000`.
+
 ## What's inside
 
 | File | Purpose |
@@ -154,3 +167,4 @@ docker compose down -v   # ⚠️ stop + DELETE all data (fresh start)
 | `docker-compose.yml` | One container, ports 9870/8088/9000/9864/8042, named volume for data |
 | `entrypoint.sh` | Formats NameNode on first run, starts all 4 daemons, streams logs |
 | `config/*.xml` | Hadoop + Hive configuration (pseudo-distributed single node) |
+| `zeppelin/` | Zeppelin notebook (browser UI) with Hive JDBC driver + config |

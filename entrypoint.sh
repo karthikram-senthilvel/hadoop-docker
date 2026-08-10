@@ -17,7 +17,10 @@ echo ">>> Starting YARN..."
 yarn --daemon start resourcemanager
 yarn --daemon start nodemanager
 
-echo ">>> Hadoop is up!"
+echo ">>> Starting HiveServer2 (JDBC on :10000)..."
+nohup hiveserver2 >/opt/hadoop/logs/hiveserver2.out 2>&1 &
+
+echo ">>> Hadoop + Hive are up!"
 echo ">>>   NameNode UI : http://localhost:9870"
 echo ">>>   YARN UI     : http://localhost:8088"
 
